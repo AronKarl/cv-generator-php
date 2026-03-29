@@ -13,12 +13,6 @@ Users can enter their personal information, education, experience, skills, uploa
 - Clean printable CV output
 - No database required — simple and lightweight
 
-Preview
-Generated CV:
-![Generated CV Preview](https://github.com/AronKarl/cv-generator-php/raw/master/screenshots/cv-preview.png)
-Form Interface:
-![Form Preview](https://github.com/AronKarl/cv-generator-php/raw/master/screenshots/form-preview.png)
-
 🚀 How to Run Locally
 1. Download or clone this repository
 2. Put the files in your `htdocs` folder (XAMPP / Laragon / etc.)
