@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECHFORGE • CV Builder</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        input[type="text"], 
+        input[type="email"], 
+        input[type="tel"], 
+        input[type="url"], 
+        textarea {
+            color: #ffffff !important;
+            background-color: #1e1e38 !important;
+            caret-color: #00f5ff !important;
+        }
+        input::placeholder, textarea::placeholder {
+            color: #94a3b8 !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-content">
+        <div class="logo">TECHFORGE</div>
+        <div style="font-size:1.1rem;font-weight:500;">Modern CV Builder</div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="form-card">
+        <h1>Build Your Future</h1>
+        <p style="text-align:center;font-size:1.3rem;margin-bottom:2rem;opacity:0.9;">
+            Fill the form → Get a stunning tech CV instantly
+        </p>
+        
+        <form method="POST" action="process.php" enctype="multipart/form-data">
+            
+            <div class="section-title">PERSONAL INFORMATION</div>
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" placeholder="Alex Rivera" value="Alex Rivera" required>
+                </div>
+                <div class="input-group">
+                    <label>Professional Title</label>
+                    <input type="text" name="title" placeholder="Full Stack AI Engineer" value="Full Stack AI Engineer" required>
+                </div>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" name="email" placeholder="you@tech.com" value="you@tech.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Phone</label>
+                    <input type="tel" name="phone" placeholder="+63 912 345 6789" value="+63 912 345 6789">
+                </div>
+                <div class="input-group">
+                    <label>Location</label>
+                    <input type="text" name="location" value="Cebu City, Central Visayas, PH">
+                </div>
+                <div class="input-group">
+                    <label>LinkedIn / Portfolio</label>
+                    <input type="url" name="linkedin" placeholder="https://linkedin.com/in/yourname" value="https://linkedin.com/in/yourname">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Profile Photo (JPG / PNG / WEBP)</label>
+                <div class="file-upload" onclick="document.getElementById('photoInput').click()">
+                    <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" id="photoInput" style="display:none;">
+                    <p style="font-size:1.1rem;margin-bottom:8px;">📸 Click to upload your tech portrait</p>
+                    <p style="font-size:0.9rem;color:#67e8f9;">Max 5MB • Professional headshot recommended</p>
+                </div>
+            </div>
+
+            <div class="section-title">PROFESSIONAL SUMMARY</div>
+            <textarea name="summary" rows="5" placeholder="Motivated and detail-oriented IT student with a strong interest in web development..."></textarea>
+
+            <div class="section-title">EXPERIENCE </div>
+            
+            <div class="form-grid" style="margin-bottom:2rem; border-bottom:1px dashed #334155; padding-bottom:2rem;">
+                <div class="input-group">
+                    <label>Position </label>
+                    <input type="text" name="exp1_position" placeholder="Junior Web Developer">
+                </div>
+                <div class="input-group">
+                    <label>Company</label>
+                    <input type="text" name="exp1_company" placeholder="Tech Company Name">
+                </div>
+                <div class="input-group">
+                    <label>Dates</label>
+                    <input type="text" name="exp1_date" placeholder="Jan 2024 – Present">
+                </div>
+                <div class="input-group">
+                    <label>Description</label>
+                    <textarea name="exp1_desc" rows="4" placeholder="Describe your responsibilities and achievements..."></textarea>
+                </div>
+            </div> 
+
+            <div class="section-title">EDUCATION </div>
+            
+            <div class="form-grid" style="margin-bottom:2rem;">
+                <div class="input-group">
+                    <label>Degree</label>
+                    <input type="text" name="edu1_degree" placeholder="B.Sc. Computer Science">
+                </div>
+                <div class="input-group">
+                    <label>Institution</label>
+                    <input type="text" name="edu1_institution" placeholder="University of Cebu">
+                </div>
+                <div class="input-group">
+                    <label>Dates</label>
+                    <input type="text" name="edu1_date" placeholder="2020 – 2024">
+                </div>
+                <div class="input-group">
+                    <label>Notes (optional)</label>
+                    <textarea name="edu1_desc" rows="3" placeholder="GPA, thesis, honors..."></textarea>
+                </div>
+            </div>
+
+            <div class="section-title">SKILLS (comma separated)</div>
+            <input type="text" name="skills" placeholder="PHP, Java, C#, C++, HTML, CSS, JavaScript, MySQL" 
+                   style="width:100%; padding:20px; font-size:1.1rem;">
+
+            <button type="submit" name="generate_cv" class="btn">⚡ GENERATE MY TECH CV</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.getElementById('photoInput').addEventListener('change', function(e) {
+        if (e.target.files.length > 0) {
+            document.querySelector('.file-upload p:first-child').innerHTML = '✅ ' + e.target.files[0].name;
+        }
+    });
+</script>
+
+</body>
+</html>
